@@ -1,0 +1,469 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "A backend that holds the API key and returns a short-lived voice session. On a device, use your Mac's address instead of localhost." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy chủ giữ khóa API và trả về một phiên giọng nói ngắn hạn. Trên thiết bị thật, hãy dùng địa chỉ của máy Mac thay cho localhost."
+          }
+        }
+      }
+    },
+    "A plush bunny who talks with you." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chú thỏ bông trò chuyện cùng bạn."
+          }
+        }
+      }
+    },
+    "Are you talking? Your microphone is muted." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đang nói à? Micro của bạn đang tắt."
+          }
+        }
+      }
+    },
+    "Connecting…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang kết nối…"
+          }
+        }
+      }
+    },
+    "Connection lost. Press to talk again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mất kết nối. Nhấn để trò chuyện lại."
+          }
+        }
+      }
+    },
+    "Conversation ended" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuộc trò chuyện đã kết thúc"
+          }
+        }
+      }
+    },
+    "Couldn't connect. Please try again in a moment." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa kết nối được. Vui lòng thử lại sau giây lát."
+          }
+        }
+      }
+    },
+    "Developer settings" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt nhà phát triển"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xong"
+          }
+        }
+      }
+    },
+    "End" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết thúc"
+          }
+        }
+      }
+    },
+    "End conversation" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết thúc trò chuyện"
+          }
+        }
+      }
+    },
+    "Go ahead, I'm listening" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn nói đi, mình nghe"
+          }
+        }
+      }
+    },
+    "Hi there! I'm Mochi. Want to chat?" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xin chào! Mình là Mochi. Mình nói chuyện với bạn nhé?"
+          }
+        }
+      }
+    },
+    "Hide captions" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ẩn phụ đề"
+          }
+        }
+      }
+    },
+    "Hide keyboard" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ẩn bàn phím"
+          }
+        }
+      }
+    },
+    "In a call" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang trò chuyện"
+          }
+        }
+      }
+    },
+    "Let me think…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để mình nghĩ chút…"
+          }
+        }
+      }
+    },
+    "Listening…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mình đang nghe…"
+          }
+        }
+      }
+    },
+    "Message Mochi" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhắn cho Mochi"
+          }
+        }
+      }
+    },
+    "Microphone is muted" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Micro đang tắt"
+          }
+        }
+      }
+    },
+    "Mochi" : {
+      "shouldTranslate" : false
+    },
+    "Mochi is talking" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochi đang nói"
+          }
+        }
+      }
+    },
+    "Mochi needs the microphone to hear you." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochi cần quyền micro để nghe bạn."
+          }
+        }
+      }
+    },
+    "Mute microphone" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tắt micro"
+          }
+        }
+      }
+    },
+    "Opens Settings to allow the microphone." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở Cài đặt để cho phép dùng micro."
+          }
+        }
+      }
+    },
+    "Poke Mochi" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọc Mochi"
+          }
+        }
+      }
+    },
+    "Press once, then just talk. Interrupt any time." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhấn một lần rồi cứ nói tự nhiên. Bạn có thể ngắt lời bất cứ lúc nào."
+          }
+        }
+      }
+    },
+    "Realtime" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thời gian thực"
+          }
+        }
+      }
+    },
+    "Send" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gửi"
+          }
+        }
+      }
+    },
+    "Session URL" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL phiên"
+          }
+        }
+      }
+    },
+    "Session broker" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy chủ cấp phiên"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt"
+          }
+        }
+      }
+    },
+    "Show captions" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện phụ đề"
+          }
+        }
+      }
+    },
+    "Something went wrong with that reply. Please say it again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có lỗi khi trả lời. Bạn nói lại giúp mình nhé."
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiêu chuẩn"
+          }
+        }
+      }
+    },
+    "Standard sends emotion cues with each reply. Takes effect from the next call." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chế độ tiêu chuẩn gửi kèm cảm xúc với mỗi câu trả lời. Áp dụng từ cuộc trò chuyện tiếp theo."
+          }
+        }
+      }
+    },
+    "Talk to Mochi" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trò chuyện với Mochi"
+          }
+        }
+      }
+    },
+    "That chat reached its time limit. Press to start a new one." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuộc trò chuyện đã hết thời gian. Nhấn để bắt đầu lại."
+          }
+        }
+      }
+    },
+    "That was quick. Wait a moment and try again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn thử hơi nhanh. Đợi một chút rồi thử lại nhé."
+          }
+        }
+      }
+    },
+    "The microphone or speaker stopped working. Please try again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Micro hoặc loa đã ngừng hoạt động. Vui lòng thử lại."
+          }
+        }
+      }
+    },
+    "Type a message" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhập tin nhắn"
+          }
+        }
+      }
+    },
+    "Unmute microphone" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bật micro"
+          }
+        }
+      }
+    },
+    "Use default" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng mặc định"
+          }
+        }
+      }
+    },
+    "Voice mode" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chế độ giọng nói"
+          }
+        }
+      }
+    },
+    "Waiting for you" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang chờ bạn"
+          }
+        }
+      }
+    },
+    "You seem to be offline. Check your connection and try again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có vẻ bạn đang ngoại tuyến. Hãy kiểm tra kết nối rồi thử lại."
+          }
+        }
+      }
+    },
+    "“%@”" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

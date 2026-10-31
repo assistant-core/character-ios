@@ -1,0 +1,12 @@
+.DS_Store
+
+# Build output
+build/
+DerivedData/
+MochiKit/.build/
+MochiKit/.swiftpm/
+
+# Per-machine settings
+Config/Local.xcconfig
+xcuserdata/
+*.xcuserstate

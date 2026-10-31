@@ -1,0 +1,9 @@
+// Build settings shared by every configuration.
+
+// The backend that holds the developer API key and mints voice sessions
+// (character-web's `npm run dev` broker by default). On a device, use the
+// Mac's LAN address. `$()` keeps the `//` from starting a comment.
+MOCHI_SESSION_URL = http:/$()/localhost:3040/api/session
+
+// Machine-specific overrides (signing team, broker address), not committed.
+#include? "Local.xcconfig"
