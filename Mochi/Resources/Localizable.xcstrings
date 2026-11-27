@@ -204,6 +204,16 @@
     "Mochi" : {
       "shouldTranslate" : false
     },
+    "Mochi is out of talk time for now. Please try again later." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochi tạm hết thời lượng trò chuyện. Bạn thử lại sau nhé."
+          }
+        }
+      }
+    },
     "Mochi is talking" : {
       "localizations" : {
         "vi" : {

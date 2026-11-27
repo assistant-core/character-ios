@@ -3,6 +3,9 @@ import Foundation
 public struct VoiceConnectError: Error, Equatable {
     public var code: Int
     public var reason: String
+    /// The server's error code (`CONVERSATION_NOT_FOUND`...) when it sent one
+    /// before refusing the session.
+    public var serverCode: String? = nil
 }
 
 /// One public voice WebSocket. Sends `session.start` with the single-use
@@ -17,6 +20,10 @@ public final class VoiceClient {
 
     /// Mic frames dropped because the network fell behind.
     public private(set) var droppedFrames = 0
+    /// The error event, while it is the last JSON event received. The server
+    /// sends one just before it closes the socket for a reason (idle, limits,
+    /// credits), so `onClose` and connect failures can tell why.
+    public private(set) var lastError: VoiceServerError?
 
     private let makeTransport: (URL) -> any VoiceTransport
     private var transport: (any VoiceTransport)?
@@ -42,6 +49,7 @@ public final class VoiceClient {
         let transport = makeTransport(grant.websocketURL)
         self.transport = transport
         created = false
+        lastError = nil
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
             pendingConnect = continuation
             pump = Task { [weak self] in
@@ -98,6 +106,7 @@ public final class VoiceClient {
             onAudio(data)
         case let .text(text):
             guard let event = ServerEvent.decode(text) else { return }
+            if case let .error(error) = event { lastError = error } else { lastError = nil }
             if case .sessionCreated = event, !created {
                 created = true
                 send(.inputAudioStart)
@@ -112,7 +121,7 @@ public final class VoiceClient {
             inputOpen = false
             transport = nil
             if pendingConnect != nil {
-                fail(VoiceConnectError(code: code, reason: reason))
+                fail(VoiceConnectError(code: code, reason: reason, serverCode: lastError?.code))
             } else {
                 onClose(code, reason)
             }

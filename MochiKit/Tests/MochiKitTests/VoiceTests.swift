@@ -63,6 +63,42 @@ private let grant = VoiceSessionGrant(token: "tok", websocketURL: URL(string: "w
         }
     }
 
+    @Test func refusalCarriesTheServerCode() async {
+        let transport = FakeTransport()
+        let client = VoiceClient { _ in transport }
+        async let connected: Void = client.connect(grant, conversationID: "gone")
+        transport.emit(.open)
+        transport.emit(json: #"{"type":"error","sequence":1,"error":{"code":"CONVERSATION_NOT_FOUND","message":"x","retryable":false}}"#)
+        transport.emit(.closed(code: 1008, reason: ""))
+        do {
+            try await connected
+            Issue.record("expected the connection to fail")
+        } catch {
+            #expect((error as? VoiceConnectError)?.serverCode == "CONVERSATION_NOT_FOUND")
+        }
+    }
+
+    @Test func keepsTheErrorThatPrecedesAClose() async throws {
+        let transport = FakeTransport()
+        let client = VoiceClient { _ in transport }
+        var closes: [(Int, String?)] = []
+        client.onClose = { code, _ in closes.append((code, client.lastError?.code)) }
+        async let connected: Void = client.connect(grant)
+        transport.emit(.open)
+        transport.emit(json: #"{"type":"session.created","sequence":1,"session_id":"s"}"#)
+        try await connected
+        // An earlier error followed by other events says nothing about the close.
+        transport.emit(json: #"{"type":"error","sequence":2,"error":{"code":"NO_SPEECH","message":"x","retryable":true}}"#)
+        transport.emit(json: #"{"type":"response.completed","sequence":3,"status":"failed"}"#)
+        #expect(client.lastError == nil)
+        transport.emit(json: #"{"type":"error","sequence":4,"error":{"code":"IDLE_TIMEOUT","message":"x","retryable":false}}"#)
+        transport.emit(.closed(code: 1008, reason: ""))
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(closes.count == 1)
+        #expect(closes.first?.0 == 1008)
+        #expect(closes.first?.1 == "IDLE_TIMEOUT")
+    }
+
     @Test func forwardsEventsAudioAndClose() async throws {
         let transport = FakeTransport()
         let client = VoiceClient { _ in transport }
@@ -106,6 +142,7 @@ private let grant = VoiceSessionGrant(token: "tok", websocketURL: URL(string: "w
 @Suite struct ProtocolTests {
     @Test func decodesEvents() {
         #expect(ServerEvent.decode(#"{"type":"input_audio.speech_started","sequence":3}"#) == .speechStarted)
+        #expect(ServerEvent.decode(#"{"type":"response.created","sequence":3,"response_id":"resp_1"}"#) == .responseCreated)
         #expect(ServerEvent.decode(#"{"type":"output_audio.sentence_start","sequence":4,"text":"Chào","display_text":"Chào 👋"}"#)
             == .sentenceStart(text: "Chào", displayText: "Chào 👋"))
         #expect(ServerEvent.decode(#"{"type":"response.completed","sequence":5,"status":"cancelled"}"#)

@@ -56,6 +56,8 @@ public enum ServerEvent: Sendable, Equatable {
     case speechStopped
     case transcriptDelta(String)
     case transcriptCompleted(String)
+    /// A response began; it is active until its `responseCompleted`.
+    case responseCreated
     case emotion(Emotion, emoji: String)
     case textDelta(String)
     case audioStarted
@@ -90,6 +92,7 @@ extension ServerEvent: Decodable {
         case "input_audio.speech_stopped": self = .speechStopped
         case "transcript.delta": self = .transcriptDelta(try c.decode(String.self, forKey: .delta))
         case "transcript.completed": self = .transcriptCompleted(try c.decode(String.self, forKey: .transcript))
+        case "response.created": self = .responseCreated
         case "response.emotion":
             // An emotion this client does not know yet is not worth failing over.
             let raw = try c.decode(String.self, forKey: .emotion)

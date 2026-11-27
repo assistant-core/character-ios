@@ -25,6 +25,7 @@ enum StatusText {
         case .connectionLost: "Connection lost. Press to talk again."
         case .serverError: "Something went wrong with that reply. Please say it again."
         case .sessionLimit: "That chat reached its time limit. Press to start a new one."
+        case .noCredits: "Mochi is out of talk time for now. Please try again later."
         }
     }
 
@@ -32,6 +33,7 @@ enum StatusText {
         switch notice {
         case .serverError: "Something went wrong with that reply. Please say it again."
         case .mutedSpeech: "Are you talking? Your microphone is muted."
+        case .noCredits: "Mochi is out of talk time for now. Please try again later."
         }
     }
 }

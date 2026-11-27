@@ -16,6 +16,7 @@ enum ConversationError: Equatable {
     case connectionLost
     case serverError
     case sessionLimit
+    case noCredits
 }
 
 struct Caption: Equatable {
@@ -52,6 +53,7 @@ final class Conversation {
     enum Notice: Equatable {
         case serverError
         case mutedSpeech
+        case noCredits
     }
 
     @ObservationIgnored private let broker: SessionBroker
@@ -80,6 +82,8 @@ final class Conversation {
     @ObservationIgnored private var noticeTask: Task<Void, Never>?
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var closing = false
+    /// The server ended the call; its last reply is still playing out.
+    @ObservationIgnored private var serverClosed = false
     @ObservationIgnored private(set) var conversationID: String?
     @ObservationIgnored private let log = Logger(subsystem: "com.assistantcore.mochi", category: "conversation")
 
@@ -89,6 +93,8 @@ final class Conversation {
     private static let visualLead = 0.045
     /// Duck time before an unconfirmed barge-in is treated as a false alarm.
     private static let bargeInConfirm: Duration = .milliseconds(900)
+    /// Longest wait for a farewell to play out after the server hangs up.
+    private static let farewellLimit: Duration = .seconds(20)
 
     init(broker: SessionBroker, mode: VoiceMode = .standard) {
         self.broker = broker
@@ -123,8 +129,9 @@ final class Conversation {
             guard !closing else { return }
             do {
                 try await client.connect(grant, conversationID: previous)
-            } catch let error as VoiceConnectError where previous != nil && error.code == 1008 {
-                // The old conversation is gone (deleted, too old): start a new one.
+                if conversationID == nil { conversationID = previous }
+            } catch let error as VoiceConnectError where previous != nil && error.serverCode == "CONVERSATION_NOT_FOUND" {
+                // The old conversation is gone (deleted, another visitor): start a new one.
                 log.notice("could not continue \(previous ?? "-"), starting fresh")
                 guard !closing else { return }
                 let fresh = try await broker.createSession(mode: mode)
@@ -132,7 +139,6 @@ final class Conversation {
                 try await client.connect(fresh)
             }
             guard !closing else { return }
-            if conversationID == nil { conversationID = previous }
             status = .live
             startTicker()
             updateState()
@@ -142,8 +148,12 @@ final class Conversation {
             switch error {
             case .rateLimited: fail(.rateLimited)
             case .unreachable: fail(.offline)
-            case .failed: fail(.sessionFailed)
+            case let .failed(_, code): fail(Self.reason(for: code) ?? .sessionFailed)
             }
+        } catch let error as VoiceConnectError {
+            guard !closing else { return }
+            log.error("connect failed: \(error.code) \(error.serverCode ?? "-", privacy: .public)")
+            fail(Self.reason(for: error.serverCode) ?? .sessionFailed)
         } catch {
             guard !closing else { return }
             log.error("connect failed: \(String(describing: error), privacy: .public)")
@@ -153,12 +163,8 @@ final class Conversation {
 
     func stop() {
         guard !closing else { return }
-        closing = true
         client.close()
-        teardown()
-        status = .ended
-        updateState()
-        onEnded(conversationID)
+        end(nil)
     }
 
     func setMuted(_ muted: Bool) {
@@ -171,7 +177,7 @@ final class Conversation {
     /// progress first, as the server accepts no input while one runs.
     func send(text: String) {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, status == .live else { return }
+        guard !text.isEmpty, status == .live, client.isConnected else { return }
         caption = Caption(user: text, assistant: "")
         if responseActive {
             pendingText = text
@@ -326,12 +332,15 @@ final class Conversation {
             interrupt()
             userSpeaking = true
         case .speechStopped:
+            // A reply is expected, but only response.created says one began:
+            // realtime may answer before this, or not at all.
             userSpeaking = false
-            reply = .waiting
-            replyDone = false
-            responseActive = true
         case let .transcriptCompleted(transcript):
             caption = Caption(user: transcript, assistant: "")
+        case .responseCreated:
+            responseActive = true
+            if reply != .playing { reply = .waiting }
+            replyDone = false
         case let .emotion(emotion, _):
             emotionCued = true
             onEmotion(emotion, 6)
@@ -344,7 +353,6 @@ final class Conversation {
             }
         case .audioStarted:
             dropOutput = false
-            responseActive = true
             if reply != .playing { reply = .waiting }
             replyDone = false
             analyzer.reset()
@@ -376,6 +384,8 @@ final class Conversation {
         case let .error(error):
             log.notice("server error \(error.code): \(error.message)")
             if error.code == "UPSTREAM_UNAVAILABLE" { show(.serverError) }
+            // Standard mode keeps the call open; that turn just gets no reply.
+            if error.code == "INSUFFICIENT_CREDITS" { show(.noCredits) }
             if error.code == "RESPONSE_IN_PROGRESS", let text = lastSubmitted {
                 // A reply started just before the text went out: cancel it, then resend.
                 pendingText = text
@@ -401,25 +411,50 @@ final class Conversation {
     }
 
     private func handleClose(_ code: Int) {
-        guard !closing else { return }
-        closing = true
-        teardown()
-        // While live, 1000 is a normal end and 1008 a session limit (duration, idle).
-        status = .ended
-        error = code == 1000 ? nil : code == 1008 ? .sessionLimit : .connectionLost
-        updateState()
-        onEnded(conversationID)
+        guard !closing, !serverClosed else { return }
+        // 1000 is the assistant ending the conversation. Anything else says
+        // why in the error event just before it (idle, time limit, credits).
+        let reason: ConversationError? = code == 1000 ? nil : Self.reason(for: client.lastError?.code) ?? .connectionLost
+        guard code == 1000, let audio, audibleTime() < audio.playback.endTime else { return end(reason) }
+        // The farewell arrived ahead of the close: let it play out first.
+        serverClosed = true
+        tasks.append(Task { [weak self] in
+            let deadline = ContinuousClock.now + Self.farewellLimit
+            while ContinuousClock.now < deadline {
+                guard let self, !Task.isCancelled else { return }
+                guard let audio = self.audio, self.audibleTime() < audio.playback.endTime else { break }
+                try? await Task.sleep(for: .milliseconds(40))
+            }
+            self?.end(nil)
+        })
     }
 
     private func fail(_ code: ConversationError) {
         guard !closing else { return }
-        closing = true
         client.close()
+        end(code)
+    }
+
+    /// Hang up: release the audio and report how the call ended.
+    private func end(_ reason: ConversationError?) {
+        guard !closing else { return }
+        closing = true
         teardown()
-        error = code
+        error = reason
         status = .ended
         updateState()
         onEnded(conversationID)
+    }
+
+    /// What to tell the user for a server error code that ends or refuses a
+    /// call; `nil` when the generic message for that path fits.
+    private static func reason(for serverCode: String?) -> ConversationError? {
+        switch serverCode {
+        case "IDLE_TIMEOUT", "SESSION_DURATION_EXCEEDED", "INPUT_AUDIO_LIMIT_EXCEEDED": .sessionLimit
+        case "INSUFFICIENT_CREDITS": .noCredits
+        case "RATE_LIMITED": .rateLimited
+        default: nil
+        }
     }
 
     private func show(_ notice: Notice) {
