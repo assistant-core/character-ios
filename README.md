@@ -7,6 +7,12 @@ bunny and the same voice-first conversation on the public
 (`/v1/voice`, `standard + auto`): press once, talk, interrupt at any time. It has
 Metal rendering, a Liquid Glass interface, and English and Vietnamese UI.
 
+## Demo
+
+<a href="https://youtube.com/shorts/3l6oxL4hhp8"><img src="docs/demo.jpg" alt="Mochi on iPhone: watch the demo on YouTube" width="270"></a>
+
+The conversation is in Vietnamese. The web version: [demo video](https://youtu.be/EcSFVd88MyY).
+
 ## Run
 
 Requires Xcode 26 or newer with the iOS 26 SDK and the Metal Toolchain
