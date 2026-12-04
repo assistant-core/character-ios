@@ -2,7 +2,8 @@
 
 A native SwiftUI port of the web character in
 [character-web](https://github.com/assistant-core/character-web). Same plush
-bunny and the same voice-first conversation on the public Voice API
+bunny and the same voice-first conversation on the public
+[Voice API](https://docs.assistantcore.com/en/developers/voice-api)
 (`/v1/voice`, `standard + auto`): press once, talk, interrupt at any time. It has
 Metal rendering, a Liquid Glass interface, and English and Vietnamese UI.
 
@@ -78,3 +79,7 @@ cd MochiKit && swift test
 ```bash
 xcodebuild test -project Mochi.xcodeproj -scheme Mochi -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
+
+## License
+
+[MIT](LICENSE)
